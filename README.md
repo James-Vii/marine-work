@@ -34,3 +34,39 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+erDiagram
+    PROFILES {
+        uuid id PK
+        text full_name
+        text role "Admin | Captain | Crew"
+        uuid vessel_id FK "Nullable"
+        timestamp created_at
+    }
+
+    VESSELS {
+        uuid id PK
+        text name
+        text code
+        timestamp created_at
+    }
+
+    WORK_ORDERS {
+        uuid id PK
+        text title
+        text issue
+        text solution "Nullable"
+        text status "Open | In Progress | Done | Attested | Rejected"
+        text rejection_reason "Nullable"
+        uuid vessel_id FK
+        uuid assigned_crew_id FK
+        uuid created_by_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    VESSELS ||--o{ PROFILES : "has assigned"
+    VESSELS ||--o{ WORK_ORDERS : "contains"
+    PROFILES ||--o{ WORK_ORDERS : "assigned to (Crew)"
+    PROFILES ||--o{ WORK_ORDERS : "created by (Captain)"
