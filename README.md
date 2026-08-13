@@ -72,3 +72,6 @@ erDiagram
     PROFILES ||--o{ WORK_ORDERS : "assigned to (Crew)"
     PROFILES ||--o{ WORK_ORDERS : "created by (Captain)"
 ```
+
+## Database Setup
+To set up the database tables, enums, and seed data, run the script in [`supabase/schema.sql`](./supabase/schema.sql) using your Supabase SQL Editor.
